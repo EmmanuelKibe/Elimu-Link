@@ -144,6 +144,7 @@ export default function BandVerification() {
   const [formData, setFormData] = useState(initialFormData);
   const [openSection, setOpenSection] = useState("personal");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorOccurred, setErrorOccurred] = useState(false);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -181,7 +182,7 @@ export default function BandVerification() {
     // Result from backend
     setAnalysisResult(result);
   } catch (error) {
-    return <div><Banding/></div>
+    setErrorOccurred(true)
   }
   setIsSubmitting(false);
 };
@@ -194,7 +195,11 @@ export default function BandVerification() {
   // RENDER
   // ==========================================================
 
-  return (
+  return <div>
+    {errorOccurred ? (
+      <Banding />   // <-- Your error UI
+    ) : (
+      (
     <Layout>
       <div className="max-w-5xl mx-auto px-4 py-16">
         {!analysisResult ? (
@@ -385,5 +390,6 @@ export default function BandVerification() {
         )}
       </div>
     </Layout>
-  );
+  ))}
+  </div>
 }
