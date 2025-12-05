@@ -4,6 +4,7 @@
 import Layout from "@/components/Layout";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Banding } from "../components/ui/banding"
 
 import React, { useState, useRef } from "react";
 import {
@@ -165,15 +166,23 @@ export default function BandVerification() {
   setIsSubmitting(true);
 
   try {
+    // Convert formData to FormData for file upload
+    const data = new FormData();
+    Object.entries(formData).forEach(([key, value]) => {
+      // Only append if value is not null or undefined
+      if (value !== null && value !== undefined) {
+        data.append(key, value);
+      }
+    });
+
     // Send to Cloud Function
-    const result = await submitToCloudFunction(formData);
+    const result = await submitToCloudFunction(data);
 
     // Result from backend
     setAnalysisResult(result);
   } catch (error) {
-    alert("Error uploading. Try again.");
+    return <div><Banding/></div>
   }
-
   setIsSubmitting(false);
 };
 

@@ -1,13 +1,15 @@
-async function submitToCloudFunction(formDataObject) {
-  const formData = new FormData();
-
-  // Append all key/value fields
-  for (const key in formDataObject) {
-    if (formDataObject[key] !== null) {
-      formData.append(key, formDataObject[key]);
+export default async function submitToCloudFunction(data) {
+  let formData;
+  if (data instanceof FormData) {
+    formData = data;
+  } else {
+    formData = new FormData();
+    for (const key in data) {
+      if (data[key] !== null && data[key] !== undefined) {
+        formData.append(key, data[key]);
+      }
     }
   }
-
   try {
     const response = await fetch(
       "https://band-ai-74650041320.europe-west1.run.app/",
